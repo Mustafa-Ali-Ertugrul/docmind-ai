@@ -34,7 +34,7 @@ DocMind AI, dokumanlarinizi yukleyip yapay zeka ile analiz etmenizi saglayan, Tu
 ### 1. Depoyu Klonlayin
 
 ```bash
-git clone https://github.com/kullaniciadiniz/docmind-ai.git
+git clone https://github.com/Mustafa-Ali-Ertugrul/docmind-ai.git
 cd docmind-ai
 ```
 
@@ -121,7 +121,7 @@ DocMind-AI/
 ## Ortam Degiskenleri
 
 ```bash
-# .env dosyaasi ornegi icin .env.exameple'a bakin
+# .env dosyaasi ornegi icin .env.example'a bakin
 
 # Otomatik Docker Compose ile olusturulanlar:
 DATABASE_URL=postgresql://docmind:docmind@db:5432/docmind
