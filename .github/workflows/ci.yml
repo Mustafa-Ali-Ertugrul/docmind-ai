@@ -25,6 +25,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://docmind:docmind@localhost:5432/docmind
       OLLAMA_BASE_URL: http://localhost:11434
+      UPLOAD_DIR: /tmp/docmind-uploads
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

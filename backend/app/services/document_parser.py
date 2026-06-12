@@ -1,7 +1,6 @@
 import os
 import PyPDF2
 from docx import Document as DocxDocument
-import magic
 from typing import Dict
 
 class DocumentParser:
@@ -12,11 +11,25 @@ class DocumentParser:
     }
     
     def __init__(self):
-        self.mime = magic.Magic(mime=True)
+        try:
+            import magic
+            self.mime = magic.Magic(mime=True)
+        except ImportError:
+            self.mime = None
     
     def detect_type(self, file_path: str) -> str:
-        mime_type = self.mime.from_file(file_path)
-        return self.SUPPORTED_TYPES.get(mime_type, 'unknown')
+        if self.mime:
+            mime_type = self.mime.from_file(file_path)
+            detected_type = self.SUPPORTED_TYPES.get(mime_type)
+            if detected_type:
+                return detected_type
+
+        extension = os.path.splitext(file_path)[1].lower()
+        return {
+            '.pdf': 'pdf',
+            '.txt': 'txt',
+            '.docx': 'docx',
+        }.get(extension, 'unknown')
     
     def parse_pdf(self, file_path: str) -> str:
         text = ""

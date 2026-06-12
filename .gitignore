@@ -13,6 +13,7 @@ frontend/dist/
 .env
 .venv/
 venv/
+.tmp-backend-venv/
 
 # Editor / OS
 .idea/

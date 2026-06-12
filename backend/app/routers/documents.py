@@ -17,10 +17,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 settings = get_settings()
 
-os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
-
 engine = create_engine(settings.DATABASE_URL)
 Session = sessionmaker(bind=engine)
+
+
+def ensure_upload_dir() -> None:
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 
 
 def process_document(doc_id: uuid.UUID, file_path: str):
@@ -81,6 +83,7 @@ async def upload_document(
     doc_id = uuid.uuid4()
     file_ext = os.path.splitext(file.filename)[1]
     unique_filename = f"{doc_id}{file_ext}"
+    ensure_upload_dir()
     file_path = os.path.join(settings.UPLOAD_DIR, unique_filename)
 
     with open(file_path, "wb") as f:

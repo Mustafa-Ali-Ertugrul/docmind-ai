@@ -2,6 +2,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
+
+import os
+
+os.environ.setdefault("UPLOAD_DIR", "tests/tmp/uploads")
+
 from app.main import create_app
 
 
