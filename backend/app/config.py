@@ -1,5 +1,7 @@
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+from typing import List
+
 
 class Settings(BaseSettings):
     APP_NAME: str = "DocMind AI"
@@ -14,9 +16,11 @@ class Settings(BaseSettings):
     CHUNK_SIZE: int = 1000
     CHUNK_OVERLAP: int = 200
     TOP_K_RETRIEVAL: int = 5
-    
+    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost"]
+
     class Config:
         env_file = ".env"
+
 
 @lru_cache()
 def get_settings():

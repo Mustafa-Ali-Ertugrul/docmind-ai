@@ -1,16 +1,30 @@
-# DocMind AI - Yapay Zeka Destekli Dokuman Analizi
+# DocMind AI - Yapay Zeka Destekli Doküman Analizi
 
-DocMind AI, dokumanlarinizi yukleyip yapay zeka ile analiz etmenizi saglayan, Turkce destekli bir RAG (Retrieval-Augmented Generation) platformudur.
+DocMind AI, dokümanlarınızı yükleyip yapay zeka ile analiz etmenizi sağlayan, Türkçe destekli bir RAG (Retrieval-Augmented Generation) platformudur.
 
-## Ozellikler
+## Özellikler
 
-- **Dokuman Yukleme**: PDF, DOCX, TXT destegi
-- **Vektor Embedding**: Ollama ile yerel embedding uretimi
-- **RAG Sorgulama**: Dokumanlariniza dayali sorular sorun
-- **Kaynak Gosterme**: Yanitlarin hangi dokumandan geldigini gorun
-- **Coklu Dokuman**: Birden fazla dokumani ayni anda sorgulayin
-- **Sohbet Gecmisi**: Onceki konuusmalara donun
-- **Turkce Destek**: Tamamen Turkce arayuz ve yanitlar
+- **Doküman Yükleme**: PDF, DOCX ve TXT desteği
+- **Vektör Embedding**: Ollama ile yerel embedding üretimi
+- **RAG Sorgulama**: Dokümanlarınıza dayalı sorular sorun
+- **Kaynak Gösterme**: Yanıtların hangi dokümandan geldiğini görün
+- **Çoklu Doküman**: Birden fazla dokümanı aynı anda sorgulayın
+- **Sohbet Geçmişi**: Önceki konuşmalara dönün
+- **Türkçe Destek**: Tamamen Türkçe arayüz ve yanıtlar
+
+## Uygulama Görselleri
+
+### Sohbet
+
+![DocMind AI sohbet ekranı](docs/screenshots/sohbet.svg)
+
+### Doküman Yükleme
+
+![DocMind AI doküman yükleme ekranı](docs/screenshots/yukleme.svg)
+
+### Doküman Listesi
+
+![DocMind AI doküman listesi ekranı](docs/screenshots/dokumanlar.svg)
 
 ## Teknoloji Stack
 
@@ -31,19 +45,19 @@ DocMind AI, dokumanlarinizi yukleyip yapay zeka ile analiz etmenizi saglayan, Tu
 - Docker Desktop veya Docker Engine + Compose
 - Git
 
-### 1. Depoyu Klonlayin
+### 1. Depoyu Klonlayın
 
 ```bash
 git clone https://github.com/Mustafa-Ali-Ertugrul/docmind-ai.git
 cd docmind-ai
 ```
 
-### 2. Ollama Modellerini Yukleyin
+### 2. Ollama Modellerini Yükleyin
 
-**Not:** Bu adim Docker Compose baslatildiktan sonra yapilmalidir.
+**Not:** Bu adım Docker Compose başlatıldıktan sonra yapılmalıdır.
 
 ```bash
-# Ollama servisinin kosmasini bekleyin (30-60 saniye)
+# Ollama servisinin koşmasını bekleyin (30-60 saniye)
 docker compose up -d ollama
 
 # Embedding modelini indirin
@@ -53,46 +67,55 @@ docker compose exec ollama ollama pull nomic-embed-text
 docker compose exec ollama ollama pull llama3.2
 ```
 
-### 3. Tum Servisleri Baslatin
+### 3. Tüm Servisleri Başlatın
 
 ```bash
-# Backend + DB + Ollama
-docker compose up -d
-
-# Frontend'i ayri bir terminalde baslatin
-cd frontend && npm install && npm run dev
+# Tüm servisleri (db, ollama, api, frontend) başlatın
+docker compose up -d --build
 ```
 
-### 4. Servislere Erisim
+### 4. Servislere Erişim
 
-- **Web Arayuzu**: http://localhost:3000
+- **Web Arayüzü**: http://localhost:3000
 - **API Docs**: http://localhost:8000/docs
 - **API**: http://localhost:8000/api/v1
 
-## Kullanim Akisi
+### Geliştirme Modu (Opsiyonel)
 
-1. **Dokuman Yukleyin** — "Yukle" sekmesinden PDF/DOCX/TXT dosyalarinizi yukleyin
-2. **Islenmesini Bekleyin** — Dokumanlar Otomatik parcalanir, vektorlestirilir ve veritabanina kaydedilir
-3. **Sohbet Edin** — "Sohbet" sekmesine gecin, sag panelden dokumanlari secin
-4. **Sorun Sorun** — RAG Algoritmasi ile sorulariniza dokumanlarinizdan yanitlar alin
+Frontend'i geliştirme modunda çalıştırmak isterseniz:
 
-## Proje Yapisi
+```bash
+# Backend + DB + Ollama
+docker compose up -d db ollama api
+
+# Frontend'i ayrı bir terminalde başlatın
+cd frontend && npm install && npm run dev
+```
+
+## Kullanım Akışı
+
+1. **Doküman Yükleyin** — "Yükle" sekmesinden PDF/DOCX/TXT dosyalarınızı yükleyin
+2. **İşlenmesini Bekleyin** — Dokümanlar otomatik parçalanır, vektörleştirilir ve veritabanına kaydedilir
+3. **Sohbet Edin** — "Sohbet" sekmesine geçin, sağ panelden dokümanları seçin
+4. **Soru Sorun** — RAG algoritması ile sorularınıza dokümanlarınızdan yanıtlar alın
+
+## Proje Yapısı
 
 ```
 DocMind-AI/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py              # FastAPI uygulamasi
-│   │   ├── config.py            # Yapilandirma
+│   │   ├── main.py              # FastAPI uygulaması
+│   │   ├── config.py            # Yapılandırma
 │   │   ├── models/
 │   │   │   └── document.py      # SQLAlchemy modelleri
 │   │   ├── routers/
-│   │   │   ├── documents.py     # Dokuman API
+│   │   │   ├── documents.py     # Doküman API
 │   │   │   ├── chat.py          # Sohbet API
-│   │   │   └── health.py        # Saglik kontrolu
+│   │   │   └── health.py        # Sağlık kontrolü
 │   │   └── services/
 │   │       ├── document_parser.py  # PDF/DOCX/TXT okuma
-│   │       ├── chunker.py          # Metin parcalama
+│   │       ├── chunker.py          # Metin parçalama
 │   │       ├── embedding.py        # Ollama embedding
 │   │       ├── vector_store.py     # pgvector arama
 │   │       ├── llm_client.py       # Ollama LLM
@@ -104,49 +127,74 @@ DocMind-AI/
 │   │   ├── App.tsx
 │   │   ├── components/
 │   │   │   ├── ChatInterface.tsx   # Ana sohbet paneli
-│   │   │   ├── ChatMessage.tsx     # Mesaj balonu
+│   │   │   ├── ChatMessage.tsx      # Mesaj balonu
 │   │   │   ├── DocumentUploader.tsx
 │   │   │   ├── DocumentList.tsx
+│   │   │   ├── Layout.tsx
 │   │   │   └── Sidebar.tsx
+│   │   ├── pages/
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── Documents.tsx
+│   │   │   └── Settings.tsx
 │   │   ├── stores/
 │   │   │   └── chatStore.ts        # Zustand state
 │   │   ├── api/
 │   │   │   └── client.ts           # API client
 │   │   └── index.css
 │   ├── Dockerfile
+│   ├── nginx.conf
 │   └── package.json
 └── docker-compose.yaml
 ```
 
-## Ortam Degiskenleri
+## Ortam Değişkenleri
 
 ```bash
-# .env dosyaasi ornegi icin .env.example'a bakin
+# .env dosyası örneği için .env.example'a bakın
 
-# Otomatik Docker Compose ile olusturulanlar:
+# Uygulama
+APP_NAME=DocMind AI
+APP_VERSION=0.1.0
+DEBUG=false
+
+# Database
 DATABASE_URL=postgresql://docmind:docmind@db:5432/docmind
+
+# Ollama
 OLLAMA_BASE_URL=http://ollama:11434
 OLLAMA_EMBEDDING_MODEL=nomic-embed-text
 OLLAMA_CHAT_MODEL=llama3.2
+
+# Upload
+UPLOAD_DIR=/app/uploads
+MAX_UPLOAD_SIZE=52428800
+
+# RAG
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=200
+TOP_K_RETRIEVAL=5
+
+# CORS
+CORS_ORIGINS=["http://localhost:3000","http://localhost"]
 ```
 
 ## API Belgesi
 
-FastAPI otomatik olarak OpenAPI belgesi uretir:
+FastAPI otomatik olarak OpenAPI belgesi üretir:
 
 - **Swagger UI**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 - **OpenAPI JSON**: http://localhost:8000/openapi.json
 
-## Mimari Diyagrami
+## Mimari Diyagramı
 
 ```
-Kullanici Tarayici
+Kullanıcı Tarayıcı
        |
        v
-[ React Frontend :3000 ]
+[ React Frontend :3000 ]  ←→  [ Nginx ]
        |
-       | HTTP/REST
+       | /api proxy
        v
 [ FastAPI Backend :8000 ]
        |
@@ -155,42 +203,42 @@ Kullanici Tarayici
        +---> [ Ollama :11434 ] ---> [ nomic-embed-text | llama3.2 ]
 ```
 
-## Katkida Bulunma
+## Katkıda Bulunma
 
 1. Bu depoyu fork edin
-2. Kendi dalinizi olusturun (`git checkout -b ozellik/yeni-ozellik`)
-3. Degisikliklerinizi commit edin (`git commit -am 'Yeni ozellik ekle'`)
-4. Daliniza push edin (`git push origin ozellik/yeni-ozellik`)
-5. Bir Pull Request acin
+2. Kendi dalınızı oluşturun (`git checkout -b ozellik/yeni-ozellik`)
+3. Değişikliklerinizi commit edin (`git commit -am 'Yeni özellik ekle'`)
+4. Dalınıza push edin (`git push origin ozellik/yeni-ozellik`)
+5. Bir Pull Request açın
 
-## Sorun Cozme
+## Sorun Çözme
 
 ### Hata: "psycopg2.errors.UndefinedTable: relation 'documents' does not exist"
 
+Tablolar uygulama başlatıldığında otomatik oluşturulur. Bu hatayı alırsanız API container'ını yeniden başlatın:
+
 ```bash
-# Tablolarin otomatik olusturulmasini bekleyin veya
-# Manuel migration calistirin
-docker compose exec api alembic upgrade head
+docker compose restart api
 ```
 
-### Hata: "Ollama baglanti hatasi"
+### Hata: "Ollama bağlantı hatası"
 
 ```bash
-# Ollama Container'ini kontrol edin
+# Ollama container'ını kontrol edin
 docker compose logs ollama
 
-# Modellerin yuklendiginden emin olun
+# Modellerin yüklendiğinden emin olun
 docker compose exec ollama ollama list
 ```
 
 ### Hata: "context deadline exceeded" (Timeout)
 
-Ollama modeliniz calistirilirken GPU hafiza yetersizligi veya model boyutu buyuk olabilir. CPU-based calistirmak icin `docker-compose.yaml` icinde Ollama servisine `--cpu` ekleyebilirsiniz.
+Ollama modeliniz çalıştırılırken GPU hafızası yetersiz kalabilir veya model boyutu büyük olabilir. CPU tabanlı çalıştırmak için `docker-compose.yaml` içinde Ollama servisine `--cpu` ekleyebilirsiniz.
 
 ## Lisans
 
-MIT Lisansi
+[MIT Lisansı](LICENSE)
 
 ---
 
-**DocMind AI** - Dokumanlarinizi anlamlandirin.
+**DocMind AI** - Dokümanlarınızı anlamlandırın.

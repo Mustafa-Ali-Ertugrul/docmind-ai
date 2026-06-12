@@ -1,3 +1,4 @@
+import json
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 from typing import List, Dict, Optional
@@ -7,11 +8,12 @@ from app.config import get_settings
 
 settings = get_settings()
 
+
 class VectorStore:
     def __init__(self):
         self.engine = create_engine(settings.DATABASE_URL)
         self.Session = sessionmaker(bind=self.engine)
-    
+
     def store_chunks(self, document_id: UUID, chunks: List[Dict], embeddings: List[List[float]]):
         session = self.Session()
         try:
@@ -28,27 +30,47 @@ class VectorStore:
             session.commit()
         finally:
             session.close()
-    
+
     def search_similar(self, query_embedding: List[float], top_k: int = 5,
                        document_ids: Optional[List[UUID]] = None) -> List[Dict]:
         session = self.Session()
         try:
-            query = text("""
-                SELECT dc.id, dc.document_id, dc.chunk_index, dc.content,
-                       d.original_name as document_name,
-                       1 - (dc.embedding <=> :embedding) as similarity_score
-                FROM document_chunks dc
-                JOIN documents d ON dc.document_id = d.id
-                WHERE d.status = 'ready'
-                ORDER BY dc.embedding <=> :embedding
-                LIMIT :top_k
-            """)
-            
-            result = session.execute(query, {
-                "embedding": str(query_embedding),
-                "top_k": top_k
-            })
-            
+            embedding_str = json.dumps(query_embedding)
+
+            if document_ids:
+                doc_ids_str = [str(d) for d in document_ids]
+                query = text("""
+                    SELECT dc.id, dc.document_id, dc.chunk_index, dc.content,
+                           d.original_name as document_name,
+                           1 - (dc.embedding <=> CAST(:embedding AS vector)) as similarity_score
+                    FROM document_chunks dc
+                    JOIN documents d ON dc.document_id = d.id
+                    WHERE d.status = 'ready'
+                      AND dc.document_id = ANY(CAST(:doc_ids AS uuid[]))
+                    ORDER BY dc.embedding <=> CAST(:embedding AS vector)
+                    LIMIT :top_k
+                """)
+                result = session.execute(query, {
+                    "embedding": embedding_str,
+                    "doc_ids": doc_ids_str,
+                    "top_k": top_k
+                })
+            else:
+                query = text("""
+                    SELECT dc.id, dc.document_id, dc.chunk_index, dc.content,
+                           d.original_name as document_name,
+                           1 - (dc.embedding <=> CAST(:embedding AS vector)) as similarity_score
+                    FROM document_chunks dc
+                    JOIN documents d ON dc.document_id = d.id
+                    WHERE d.status = 'ready'
+                    ORDER BY dc.embedding <=> CAST(:embedding AS vector)
+                    LIMIT :top_k
+                """)
+                result = session.execute(query, {
+                    "embedding": embedding_str,
+                    "top_k": top_k
+                })
+
             rows = []
             for row in result:
                 rows.append({
@@ -59,11 +81,11 @@ class VectorStore:
                     "document_name": row.document_name,
                     "similarity_score": float(row.similarity_score)
                 })
-            
+
             return rows
         finally:
             session.close()
-    
+
     def delete_document_chunks(self, document_id: UUID):
         session = self.Session()
         try:
@@ -74,7 +96,7 @@ class VectorStore:
             session.commit()
         finally:
             session.close()
-    
+
     def get_chunk_count(self, document_id: UUID) -> int:
         session = self.Session()
         try:

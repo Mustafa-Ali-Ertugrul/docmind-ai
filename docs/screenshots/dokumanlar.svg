@@ -1,0 +1,43 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="760" fill="#f3f4f6"/>
+  <rect width="256" height="760" fill="#ffffff"/>
+  <rect x="255" width="1" height="760" fill="#e5e7eb"/>
+  <rect x="24" y="24" width="32" height="32" rx="8" fill="#2563eb"/>
+  <text x="68" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#111827">DocMind</text>
+  <text x="56" y="122" font-family="Inter, Arial, sans-serif" font-size="15" fill="#4b5563">Sohbet</text>
+  <rect x="16" y="144" width="224" height="40" rx="8" fill="#eff6ff"/>
+  <text x="56" y="170" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d4ed8">Dokümanlar</text>
+  <text x="56" y="218" font-family="Inter, Arial, sans-serif" font-size="15" fill="#4b5563">Yükle</text>
+
+  <rect x="256" width="944" height="81" fill="#ffffff"/>
+  <line x1="256" y1="80" x2="1200" y2="80" stroke="#e5e7eb"/>
+  <text x="304" y="36" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#111827">DocMind AI</text>
+  <text x="304" y="62" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">Yapay Zeka Destekli Doküman Analizi</text>
+
+  <text x="304" y="142" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Dokümanlar</text>
+  <text x="304" y="170" font-family="Inter, Arial, sans-serif" font-size="15" fill="#6b7280">Yüklenmiş dokümanlarınızı yönetin.</text>
+
+  <rect x="304" y="214" width="800" height="92" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="328" y="240" width="44" height="44" rx="10" fill="#dbeafe"/>
+  <path d="M342 250h17l9 9v17h-26z" fill="#2563eb"/>
+  <text x="392" y="256" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Proje_Özeti.pdf</text>
+  <text x="392" y="282" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">2.4 MB • 18 parça • Hazır</text>
+  <circle cx="1042" cy="260" r="18" fill="#fef2f2"/>
+  <path d="M1035 254h14m-11 0 1 14m7-14-1 14" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="304" y="326" width="800" height="92" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="328" y="352" width="44" height="44" rx="10" fill="#dbeafe"/>
+  <path d="M342 362h17l9 9v17h-26z" fill="#2563eb"/>
+  <text x="392" y="368" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Toplantı_Notları.txt</text>
+  <text x="392" y="394" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">46 KB • 6 parça • Hazır</text>
+  <circle cx="1042" cy="372" r="18" fill="#fef2f2"/>
+  <path d="M1035 366h14m-11 0 1 14m7-14-1 14" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="304" y="438" width="800" height="92" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="328" y="464" width="44" height="44" rx="10" fill="#dbeafe"/>
+  <path d="M342 474h17l9 9v17h-26z" fill="#2563eb"/>
+  <text x="392" y="480" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Sözleşme_Taslağı.docx</text>
+  <text x="392" y="506" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">1.1 MB • 0 parça • İşleniyor</text>
+  <circle cx="1042" cy="484" r="18" fill="#fef2f2"/>
+  <path d="M1035 478h14m-11 0 1 14m7-14-1 14" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+</svg>

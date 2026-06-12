@@ -14,3 +14,4 @@ python-magic==0.4.27
 aiofiles==23.2.1
 pytest==7.4.4
 pytest-asyncio==0.23.3
+pytest-cov==4.1.0

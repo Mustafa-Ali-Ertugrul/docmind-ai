@@ -1,0 +1,44 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="760" fill="#f3f4f6"/>
+  <rect width="256" height="760" fill="#ffffff"/>
+  <rect x="255" width="1" height="760" fill="#e5e7eb"/>
+  <rect x="24" y="24" width="32" height="32" rx="8" fill="#2563eb"/>
+  <path d="M33 31h14v18H33z" fill="#fff" opacity=".9"/>
+  <text x="68" y="46" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#111827">DocMind</text>
+  <rect x="16" y="96" width="224" height="40" rx="8" fill="#eff6ff"/>
+  <text x="56" y="122" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d4ed8">Sohbet</text>
+  <text x="56" y="170" font-family="Inter, Arial, sans-serif" font-size="15" fill="#4b5563">Dokümanlar</text>
+  <text x="56" y="218" font-family="Inter, Arial, sans-serif" font-size="15" fill="#4b5563">Yükle</text>
+  <line x1="0" y1="696" x2="256" y2="696" stroke="#e5e7eb"/>
+  <text x="56" y="726" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">Ayarlar</text>
+
+  <rect x="256" width="944" height="81" fill="#ffffff"/>
+  <line x1="256" y1="80" x2="1200" y2="80" stroke="#e5e7eb"/>
+  <text x="304" y="36" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#111827">DocMind AI</text>
+  <text x="304" y="62" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">Yapay Zeka Destekli Doküman Analizi</text>
+
+  <line x1="880" y1="80" x2="880" y2="760" stroke="#e5e7eb"/>
+  <rect x="880" y="81" width="320" height="679" fill="#ffffff"/>
+  <text x="904" y="124" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">Kaynak Dokümanlar</text>
+  <text x="904" y="150" font-family="Inter, Arial, sans-serif" font-size="14" fill="#6b7280">Sohbette kullanılacak dokümanları seçin.</text>
+  <rect x="904" y="176" width="260" height="68" rx="10" fill="#ffffff" stroke="#dbe3ef"/>
+  <rect x="924" y="198" width="16" height="16" rx="3" fill="#2563eb"/>
+  <text x="956" y="204" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">Proje_Özeti.pdf</text>
+  <text x="956" y="225" font-family="Inter, Arial, sans-serif" font-size="12" fill="#6b7280">18 parça</text>
+  <rect x="904" y="260" width="260" height="68" rx="10" fill="#ffffff" stroke="#dbe3ef"/>
+  <rect x="924" y="282" width="16" height="16" rx="3" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="956" y="288" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">Toplantı_Notları.txt</text>
+  <text x="956" y="309" font-family="Inter, Arial, sans-serif" font-size="12" fill="#6b7280">6 parça</text>
+
+  <rect x="304" y="128" width="504" height="74" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="328" y="158" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111827">Proje dokümanındaki ana riskleri özetler misin?</text>
+  <text x="328" y="182" font-family="Inter, Arial, sans-serif" font-size="13" fill="#6b7280">Kaynak: Proje_Özeti.pdf</text>
+  <rect x="416" y="238" width="408" height="112" rx="14" fill="#2563eb"/>
+  <text x="440" y="270" font-family="Inter, Arial, sans-serif" font-size="15" fill="#ffffff">Belgede üç ana risk öne çıkıyor:</text>
+  <text x="440" y="298" font-family="Inter, Arial, sans-serif" font-size="15" fill="#ffffff">zaman planı, veri kalitesi ve model</text>
+  <text x="440" y="326" font-family="Inter, Arial, sans-serif" font-size="15" fill="#ffffff">performansının düzenli izlenmesi.</text>
+  <rect x="304" y="664" width="520" height="48" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="328" y="694" font-family="Inter, Arial, sans-serif" font-size="14" fill="#9ca3af">Dokümanlarınız hakkında soru sorun...</text>
+  <rect x="836" y="664" width="96" height="48" rx="10" fill="#2563eb"/>
+  <text x="858" y="694" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Gönder</text>
+</svg>

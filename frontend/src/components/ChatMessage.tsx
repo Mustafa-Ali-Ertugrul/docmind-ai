@@ -34,7 +34,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
               {message.sources.map((source, idx) => (
                 <div key={idx} className="bg-gray-50 p-2 rounded">
                   <div className="font-medium text-gray-700">
-                    {source.document_name} (Bolum {source.chunk_index})
+                    {source.document_name} (Bölüm {source.chunk_index})
                   </div>
                   <div className="text-gray-600 mt-1">
                     {source.content_preview}

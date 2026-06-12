@@ -1,53 +1,63 @@
-import React from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { documentApi } from './api/client'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Layout } from './components/Layout'
+import { Dashboard } from './pages/Dashboard'
+import { Settings } from './pages/Settings'
 import ChatInterface from './components/ChatInterface'
 import DocumentUploader from './components/DocumentUploader'
 import DocumentList from './components/DocumentList'
-import Sidebar from './components/Sidebar'
-import { FileText } from 'lucide-react'
+import { documentApi } from './api/client'
+import './index.css'
 
-type Tab = 'chat' | 'documents' | 'upload'
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      refetchOnWindowFocus: false,
+    },
+  },
+})
 
-function App() {
-  const [activeTab, setActiveTab] = React.useState<Tab>('chat')
+function ChatPage() {
+  const { data: documents } = useQuery({
+    queryKey: ['documents'],
+    queryFn: documentApi.list,
+  })
+  return <ChatInterface documents={documents?.items || []} />
+}
 
+function UploadPage() {
+  const queryClient = useQueryClient()
+  return (
+    <div className="p-6">
+      <DocumentUploader onUploadSuccess={() => queryClient.invalidateQueries({ queryKey: ['documents'] })} />
+    </div>
+  )
+}
+
+function DocumentsPage() {
   const { data: documents, refetch } = useQuery({
     queryKey: ['documents'],
-    queryFn: documentApi.list
+    queryFn: documentApi.list,
   })
+  return <DocumentList documents={documents?.items || []} onRefresh={refetch} />
+}
 
+function App() {
   return (
-    <div className="flex h-screen bg-gray-100">
-      <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="bg-white border-b border-gray-200 px-6 py-4">
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <FileText className="w-8 h-8 text-primary-600" />
-            DocMind AI
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Yapay Zeka Destekli Dokuman Analizi
-          </p>
-        </header>
-
-        <main className="flex-1 overflow-hidden">
-          {activeTab === 'chat' && (
-            <ChatInterface documents={documents?.items || []} />
-          )}
-          {activeTab === 'documents' && (
-            <DocumentList
-              documents={documents?.items || []}
-              onRefresh={refetch}
-            />
-          )}
-          {activeTab === 'upload' && (
-            <DocumentUploader onUploadSuccess={refetch} />
-          )}
-        </main>
-      </div>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/chat" element={<ChatPage />} />
+            <Route path="/documents" element={<DocumentsPage />} />
+            <Route path="/upload" element={<UploadPage />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </QueryClientProvider>
   )
 }
 

@@ -31,8 +31,8 @@ const DocumentList: React.FC<DocumentListProps> = ({ documents, onRefresh }) => 
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'ready': return 'Hazir'
-      case 'processing': return 'Isleniyor'
+      case 'ready': return 'Hazır'
+      case 'processing': return 'İşleniyor'
       case 'error': return 'Hata'
       default: return 'Beklemede'
     }
@@ -47,16 +47,16 @@ const DocumentList: React.FC<DocumentListProps> = ({ documents, onRefresh }) => 
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-gray-900">Dokumanlar</h2>
+        <h2 className="text-xl font-semibold text-gray-900">Dokümanlar</h2>
         <p className="text-sm text-gray-500 mt-1">
-          Yuklenmis dokumanlarinizi yonetin.
+          Yüklenmiş dokümanlarınızı yönetin.
         </p>
       </div>
 
       {documents.length === 0 ? (
         <div className="text-center py-12">
           <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-          <p className="text-gray-500">Heniz dokuman yuklenmemis.</p>
+          <p className="text-gray-500">Henüz doküman yüklenmemiş.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -75,7 +75,7 @@ const DocumentList: React.FC<DocumentListProps> = ({ documents, onRefresh }) => 
                   <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
                     <span>{formatFileSize(doc.file_size)}</span>
                     <span>•</span>
-                    <span>{doc.chunk_count || 0} parca</span>
+                    <span>{doc.chunk_count || 0} parça</span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
                       {getStatusIcon(doc.status)}

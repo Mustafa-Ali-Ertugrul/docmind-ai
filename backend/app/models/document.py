@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, DateTime, Text, JSON
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.dialects.postgresql import UUID, VECTOR
+from sqlalchemy.dialects.postgresql import UUID
+import pgvector.sqlalchemy
 from datetime import datetime
 import uuid
 
@@ -27,7 +28,7 @@ class DocumentChunk(Base):
     document_id = Column(UUID(as_uuid=True), nullable=False)
     chunk_index = Column(Integer, nullable=False)
     content = Column(Text, nullable=False)
-    embedding = Column(VECTOR(768))
+    embedding = Column(pgvector.sqlalchemy.Vector(768))
     metadata_json = Column(JSON, default=dict)
     created_at = Column(DateTime, default=datetime.utcnow)
 

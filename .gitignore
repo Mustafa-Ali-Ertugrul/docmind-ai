@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Editor / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

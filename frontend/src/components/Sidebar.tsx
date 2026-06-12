@@ -11,8 +11,8 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
   const tabs = [
     { id: 'chat' as Tab, label: 'Sohbet', icon: MessageSquare },
-    { id: 'documents' as Tab, label: 'Dokumanlar', icon: FileText },
-    { id: 'upload' as Tab, label: 'Yukle', icon: Upload },
+    { id: 'documents' as Tab, label: 'Dokümanlar', icon: FileText },
+    { id: 'upload' as Tab, label: 'Yükle', icon: Upload },
   ]
 
   return (

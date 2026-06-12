@@ -36,11 +36,21 @@ services:
       - OLLAMA_BASE_URL=http://ollama:11434
       - OLLAMA_EMBEDDING_MODEL=nomic-embed-text
       - OLLAMA_CHAT_MODEL=llama3.2
+      - CORS_ORIGINS=["http://localhost:3000","http://localhost"]
     depends_on:
       db:
         condition: service_healthy
       ollama:
         condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
 
 volumes:
   postgres_data:
